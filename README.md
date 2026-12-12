@@ -36,4 +36,4 @@ Dataset/
 > The folder names must stay exactly as shown (`3DScanPoints`, `EssentialImage`, `Mesh`, `ReconstructedPoints`), because the software finds the files by these names.
 
 ## Download
-The dataset can be downloaded here: **[Download link]([https://example.com](https://drive.google.com/file/d/1bSkh5tYOo76Cxf48SPMVcX8n0So2-iEY/view?usp=drive_link))**
+The dataset can be downloaded here: https://drive.google.com/file/d/1bSkh5tYOo76Cxf48SPMVcX8n0So2-iEY/view?usp=drive_link
