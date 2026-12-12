@@ -73,3 +73,6 @@ Extracts the keypoints on the markers and save them on an excel file. (Please do
 **Atlas–head comparison (`comparison.py`).** Computes the signed distance from every atlas vertex to the MRI head surface (+ outside, − inside), before and after deformation. Errors are summarised with area-weighted statistics near the points and over the whole atlas.
 
 **Views (`views.py`) and data loading (`head_io.py`).** `views.py` renders the mesh from the five photo directions and draws the convergence plot. `head_io.py` checks the folder structure and reads photos, `.ply` points and `.mat` meshes (struct `meshLD`, `meshHD` or `mesh`), extracting the skin surface from the tetrahedral mesh.
+
+**Reconstructs 3D points from images (`SfM.py`) and Extracts 3Dkey points from 3D scanner output (`scanner_processor.py`)**
+SfM.py contains the whole pipeline of our designed incremental structure form motion algorithm. It also Extracts the key points on the markers and save them on an excel file. (Please don’t run these two files, because it needs images and 3D scanner that I couldn’t share, I shared the result in TestData).
