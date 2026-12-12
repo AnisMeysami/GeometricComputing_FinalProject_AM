@@ -1,5 +1,5 @@
 # GeometricComputing_FinalProject_AM
-This repository contains the test data and code of final project of geometric computing course
+This repository contains the code and test data for the final project of the **Geometric Computing Method for Biomedicine** course. The project aligns structure-from-motion (SfM) reconstructed points with 3D scanner points and with MRI-based head meshes, and deforms an atlas head mesh onto the subject's points.
 # Head Alignment Dataset
 This dataset contains data from **5 human heads**. For each subject we provide:
 | Data | Description | Format |
