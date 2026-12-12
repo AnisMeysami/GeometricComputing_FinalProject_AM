@@ -53,6 +53,8 @@ python run_head_alignment.py "path/to/Subject1" "path/to/Atlas/atlas_mesh.mat"  
 | `comparison.py` | Distance between the atlas and the MRI head mesh |
 | `views.py` | Camera views, snapshots and convergence plot |
 | `head_io.py` | Reading folders, meshes, points and photos |
+| `SfM.py` | Reconstructing Points from Images |
+| `scanner_processor.py` | Extracting keypoints from 3D scanner output |
 
 **Graphical interface (`app.py`).** An Open3D interface that runs the pipeline in three steps: (1) **SVD alignment** of the SfM fiducials (`rec_points3d.xlsx`) to the 3D scanner points, with per-fiducial Euclidean errors (RMSE, MAE, std, min, max); (2) **rigid alignment** of the `.ply` point cloud to the MRI head mesh, with a convergence plot; (3) **atlas deformation** onto the points, coloured by its distance to the MRI head. The left panel shows each photo next to the mesh seen from the same angle. Results are saved in `ScanComparison/`, `AtlasAlignment/` and `ViewImages/` inside the subject folder.
 
@@ -61,6 +63,12 @@ python run_head_alignment.py "path/to/Subject1" "path/to/Atlas/atlas_mesh.mat"  
 **Rigid alignment (`alignment.py`).** A multi-start, point-to-plane **ICP** aligns the points to the head mesh. A sphere fit and a symmetry plane give the cap's orientation, and the front/back fiducials decide which way is front; mirrored point clouds are corrected automatically. About 120 start orientations are refined on a subsample, and the best three are refined with all points. Every step must lower the error (backtracking line search), and iteration stops when the RMSE improves by less than 0.001 mm.
 
 **Atlas deformation (`deformation.py`).** The points can first be moved inward by the marker height. **Stage A** fits a global affine or uniform-scale transform for head size. **Stage B** is a Laplacian non-rigid ICP that minimises the distance to the points plus a cotangent-Laplacian bending energy, from coarse to fine smoothness. The same deformation is applied to the atlas's tetrahedral volume by harmonic interpolation.
+
+**Reconstruct points form 2D images (`sfm.py`).**
+Contains the whole pipeline of our designed incremental structure form motion algorithm. (Please don’t run this code, because it needs images that I couldn’t share here).
+
+**Extract key points form 3D canner outputs (`scanner_processor.py`).**
+Extracts the keypoints on the markers and save them on an excel file. (Please don’t run this code, because it needs 3D scan files that I couldn’t share here).
 
 **Atlas–head comparison (`comparison.py`).** Computes the signed distance from every atlas vertex to the MRI head surface (+ outside, − inside), before and after deformation. Errors are summarised with area-weighted statistics near the points and over the whole atlas.
 
